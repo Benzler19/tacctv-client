@@ -1,0 +1,45 @@
+import * as React from "react";
+import {
+  Typography,
+  Button,
+  CardContent,
+  CardActions,
+  Card,
+  Box,
+  Grid,
+} from "@mui/material";
+import useIndexHooks from "@/hooks/index";
+import useLocadeDailyNetworkIndex from "@/hooks/dashbord/daily_network";
+export default function Network() {
+  const {formattedDate} = useIndexHooks();
+  const { changeDescription, colorTaxt,device} = useLocadeDailyNetworkIndex();
+
+  return (
+    <Card sx={{ height: 100 }}>
+      <CardContent>
+        <Grid container spacing={2}>
+          <Grid item xs={7}>
+            <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
+              ข้อมูลเครือข่ายรายวัน
+            </Typography>
+          </Grid>
+          <Grid item xs={5}>
+            <Typography sx={{ fontSize: 10 }} color="text.secondary" gutterBottom>
+              {/* {formattedDate} */}
+            </Typography>
+          </Grid>
+          <Grid item xs={5}>
+            <Typography variant="h5" component="div">
+              {device.length}
+            </Typography>
+          </Grid>
+          <Grid item xs={7}>
+            <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
+              <span style={{ color: colorTaxt }}>{changeDescription}</span> วันนี้
+            </Typography>
+          </Grid>
+        </Grid>
+      </CardContent>
+    </Card>
+  );
+}
